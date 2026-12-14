@@ -8,10 +8,14 @@ let client: Redis | null = null;
 
 function redis(): Redis {
   if (client) return client;
-  // Redis.fromEnv() reads KV_REST_API_URL / KV_REST_API_TOKEN, which Vercel
-  // auto-injects once an Upstash Redis database is connected from the
-  // Marketplace tab — no copy-pasting a URL or key by hand.
-  client = Redis.fromEnv();
+  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) {
+    throw new Error(
+      "Missing KV_REST_API_URL/KV_REST_API_TOKEN environment variables."
+    );
+  }
+  client = new Redis({ url, token });
   return client;
 }
 
