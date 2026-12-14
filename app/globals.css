@@ -2,12 +2,15 @@
   box-sizing: border-box;
 }
 
+:root {
+  --casino-bg: linear-gradient(170deg, #1a1620 0%, #2d1420 55%, #102038 100%);
+}
+
 html,
 body {
   padding: 0;
   margin: 0;
-  background: #fbf6ec;
-  font-family: Helvetica, Arial, sans-serif;
+  background: #1a1620;
   color: #241f1a;
 }
 
@@ -43,15 +46,5 @@ select {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes dpGlow {
-  0%,
-  100% {
-    opacity: 0.3;
-  }
-  50% {
-    opacity: 0.48;
   }
 }

@@ -8,34 +8,26 @@ import styles from "@/app/directory/directory.module.css";
 export default function BrandPanel({ meta, items }: { meta: BrandMeta; items: Platform[] }) {
   const panelVars = {
     "--brand-color": meta.color,
-    "--brand-sub-color": meta.subColor,
     "--brand-gradient": meta.gradient,
-    "--brand-panel-bg": meta.panelBg,
-    "--brand-panel-border": meta.panelBorder,
-    "--brand-card-border": meta.cardBorder,
   } as CSSProperties;
 
   return (
-    <div className={styles.panel} style={panelVars}>
-      <div className={styles.panelHead}>
-        <div className={styles.panelIcon}>
-          <BrandIcon brand={meta.key} size={24} />
+    <div className={styles.section} style={panelVars}>
+      <div className={styles.plaqueRow}>
+        <div className={styles.plaque}>
+          <div className={styles.plaqueText}>{meta.label}</div>
         </div>
-        <div>
-          <div className={styles.panelLabel}>{meta.label}</div>
-          <div className={styles.panelTagline}>{meta.tagline}</div>
-        </div>
+        <div className={styles.plaqueTagline}>{meta.tagline}</div>
       </div>
 
       {items.length > 0 ? (
         <div className={styles.grid}>
           {items.map((card) => (
             <div key={card.id} className={styles.card}>
-              <div className={styles.cardStrip} />
               <div className={styles.cardBody}>
                 <div className={styles.cardTopRow}>
                   <div className={styles.cardIcon}>
-                    <BrandIcon brand={meta.key} size={19} color="#fff" />
+                    <BrandIcon brand={meta.key} size={18} color="#fff" />
                   </div>
                   {!card.link ? <div className={styles.sinLink}>sin link</div> : null}
                 </div>

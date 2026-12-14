@@ -14,7 +14,7 @@ export default async function DirectoryPage() {
 
   return (
     <div className={styles.page}>
-      <FloatingIcons />
+      <FloatingIcons density="subtle" />
       <DirectoryHeader username={session.username} isAdmin={session.role === "admin"} />
       <div className={styles.body}>
         {BRAND_ORDER.map((brand) => {

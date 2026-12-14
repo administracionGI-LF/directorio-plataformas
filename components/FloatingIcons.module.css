@@ -6,23 +6,46 @@
   z-index: 0;
 }
 
-.item {
+.rise {
   position: absolute;
-  opacity: 0.12;
-}
-
-.float {
-  animation-name: dpDrift;
-  animation-timing-function: ease-in-out;
+  bottom: -60px;
+  animation-name: dpChipRise;
+  animation-timing-function: linear;
   animation-iteration-count: infinite;
-  animation-direction: alternate;
 }
 
-@keyframes dpDrift {
+@keyframes dpChipRise {
   0% {
     transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--peak, 0.2);
+  }
+  90% {
+    opacity: var(--peak, 0.2);
   }
   100% {
-    transform: translateY(-16px) rotate(6deg);
+    transform: translateY(-640px) rotate(70deg);
+    opacity: 0;
+  }
+}
+
+.spark {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffe9b0;
+  animation: dpTwinkle 2.6s ease-in-out infinite;
+}
+
+@keyframes dpTwinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
   }
 }

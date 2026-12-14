@@ -23,7 +23,7 @@ export default async function AdminPage({
 
   return (
     <div className={styles.page}>
-      <FloatingIcons />
+      <FloatingIcons density="subtle" />
       <AdminHeader />
       <div className={styles.container}>
         <div className={styles.cardsTopRow}>

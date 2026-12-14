@@ -12,6 +12,7 @@ export default function DirectoryHeader({
 }) {
   return (
     <div className={styles.header}>
+      <div className={styles.shine} />
       <div className={styles.headerInner}>
         <div className={styles.left}>
           <div className={styles.logoBadgeLungFung}>

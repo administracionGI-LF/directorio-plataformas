@@ -18,9 +18,6 @@ export default async function LoginPage({
   return (
     <div className={styles.page}>
       <FloatingIcons />
-      <div className={styles.glowTopLeft} />
-      <div className={styles.glowBottomRight} />
-      <div className={styles.glowBottomLeft} />
 
       <div className={styles.card}>
         <div className={styles.topBar} />

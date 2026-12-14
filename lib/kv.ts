@@ -8,12 +8,13 @@ let client: Redis | null = null;
 
 function redis(): Redis {
   if (client) return client;
+  // Vercel's Upstash Redis integration injects KV_REST_API_URL /
+  // KV_REST_API_TOKEN (not the UPSTASH_REDIS_REST_* names Redis.fromEnv()
+  // looks for), so read both — no copy-pasting a URL or key by hand either way.
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!url || !token) {
-    throw new Error(
-      "Missing KV_REST_API_URL/KV_REST_API_TOKEN environment variables."
-    );
+    throw new Error("Missing KV_REST_API_URL/KV_REST_API_TOKEN environment variables.");
   }
   client = new Redis({ url, token });
   return client;
