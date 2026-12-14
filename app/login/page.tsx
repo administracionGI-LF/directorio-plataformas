@@ -57,15 +57,15 @@ export default async function LoginPage({
               <label className={styles.label} htmlFor="username">
                 Usuario
               </label>
-              <input
+              <select
                 id="username"
-                type="text"
                 name="username"
-                defaultValue={username}
-                placeholder="usuario"
+                defaultValue={username || "usuario"}
                 className={styles.input}
-                autoComplete="username"
-              />
+              >
+                <option value="usuario">usuario</option>
+                <option value="administrador">administrador</option>
+              </select>
             </div>
             <div>
               <label className={styles.label} htmlFor="password">
