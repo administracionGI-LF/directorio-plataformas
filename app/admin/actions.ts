@@ -10,12 +10,15 @@ import {
   togglePlatformActive,
   updatePlatform,
 } from "@/lib/kv";
+import { BRAND_ORDER } from "@/lib/brands";
 import type { Brand } from "@/lib/types";
 
 function readCardFields(formData: FormData) {
+  const rawBrand = String(formData.get("brand") ?? "");
+  const brand = (BRAND_ORDER as string[]).includes(rawBrand) ? (rawBrand as Brand) : "lungfung";
   return {
     name: String(formData.get("name") ?? "").trim(),
-    brand: (formData.get("brand") === "golden" ? "golden" : "lungfung") as Brand,
+    brand,
     link: String(formData.get("link") ?? "").trim(),
     linkPassword: String(formData.get("linkPassword") ?? "").trim(),
     active: formData.get("active") === "on",

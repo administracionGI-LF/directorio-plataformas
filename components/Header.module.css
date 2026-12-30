@@ -2,13 +2,12 @@
   position: relative;
   z-index: 1;
   background: linear-gradient(
-    115deg,
-    #a3132f 0%,
-    #a3132f 46%,
-    #d9a53a 46%,
-    #d9a53a 50%,
-    #14509c 50%,
-    #0e3f7c 100%
+    100deg,
+    #a3132f 0 24%,
+    #c9821a 24% 27%,
+    #14509c 27% 50%,
+    #0f8f6a 50% 53%,
+    #0a5c45 53% 100%
   );
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
   overflow: hidden;

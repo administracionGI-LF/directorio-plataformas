@@ -1,19 +1,17 @@
 import type { CSSProperties } from "react";
-import { BowlIcon, CoinIcon, GoldenIcon, LungFungIcon } from "./icons";
+import { BetaraIcon, GoldenIcon, LungFungIcon, SlotPalaceIcon } from "./icons";
+import { BRAND_META } from "@/lib/brands";
 import styles from "./FloatingIcons.module.css";
 
-const RED = "#c9203f";
-const GOLD = "#d9a53a";
-const BLUE = "#2e7dff";
-const CREAM = "#e7e2d8";
-
 const RISING = [
-  { Icon: CoinIcon, color: GOLD, left: "6%", size: 26, duration: 20, delay: 0 },
-  { Icon: GoldenIcon, color: CREAM, left: "20%", size: 24, duration: 27, delay: 8 },
-  { Icon: LungFungIcon, color: RED, left: "38%", size: 22, duration: 23, delay: 14 },
-  { Icon: CoinIcon, color: GOLD, left: "58%", size: 30, duration: 19, delay: 4 },
-  { Icon: GoldenIcon, color: BLUE, left: "76%", size: 25, duration: 25, delay: 10 },
-  { Icon: BowlIcon, color: RED, left: "90%", size: 24, duration: 21, delay: 6 },
+  { Icon: LungFungIcon, color: BRAND_META.lungfung.color, left: "4%", size: 36, duration: 24, delay: 0 },
+  { Icon: GoldenIcon, color: BRAND_META.golden.color, left: "20%", size: 40, duration: 29, delay: 9 },
+  { Icon: SlotPalaceIcon, color: BRAND_META.slotpalace.color, left: "37%", size: 34, duration: 26, delay: 16 },
+  { Icon: BetaraIcon, color: BRAND_META.betara.color, left: "54%", size: 32, duration: 22, delay: 4 },
+  { Icon: LungFungIcon, color: BRAND_META.lungfung.color, left: "70%", size: 30, duration: 27, delay: 12 },
+  { Icon: GoldenIcon, color: BRAND_META.golden.color, left: "84%", size: 38, duration: 25, delay: 6 },
+  { Icon: SlotPalaceIcon, color: BRAND_META.slotpalace.color, left: "94%", size: 28, duration: 23, delay: 19 },
+  { Icon: BetaraIcon, color: BRAND_META.betara.color, left: "12%", size: 30, duration: 31, delay: 21 },
 ] as const;
 
 const SPARKS = [
@@ -29,7 +27,7 @@ export default function FloatingIcons({
 }: {
   density?: "normal" | "subtle";
 }) {
-  const peak = density === "subtle" ? 0.13 : 0.22;
+  const peak = density === "subtle" ? 0.14 : 0.2;
 
   return (
     <div className={styles.field} aria-hidden="true">

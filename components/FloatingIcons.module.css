@@ -9,6 +9,7 @@
 .rise {
   position: absolute;
   bottom: -60px;
+  filter: blur(0.6px);
   animation-name: dpChipRise;
   animation-timing-function: linear;
   animation-iteration-count: infinite;

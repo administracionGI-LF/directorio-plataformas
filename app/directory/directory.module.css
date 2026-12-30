@@ -26,7 +26,7 @@
 
 .plaqueRow {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
   margin-bottom: 16px;
   flex-wrap: wrap;
@@ -34,10 +34,30 @@
 
 .plaque {
   display: inline-flex;
-  padding: 9px 20px;
-  border-radius: 6px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px 7px 7px;
+  border-radius: 100px;
   background: var(--brand-gradient);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.logoChip {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logoChip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .plaqueText {

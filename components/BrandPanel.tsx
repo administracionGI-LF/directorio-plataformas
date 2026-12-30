@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import type { BrandMeta } from "@/lib/brands";
 import type { Platform } from "@/lib/types";
 import { BrandIcon } from "./icons";
@@ -15,6 +16,9 @@ export default function BrandPanel({ meta, items }: { meta: BrandMeta; items: Pl
     <div className={styles.section} style={panelVars}>
       <div className={styles.plaqueRow}>
         <div className={styles.plaque}>
+          <div className={styles.logoChip}>
+            <Image src={meta.logo} alt={meta.label} width={34} height={34} />
+          </div>
           <div className={styles.plaqueText}>{meta.label}</div>
         </div>
         <div className={styles.plaqueTagline}>{meta.tagline}</div>

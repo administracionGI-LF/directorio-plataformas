@@ -65,20 +65,46 @@ export function BowlIcon({ size = 20, color = "currentColor" }: IconProps) {
   );
 }
 
+export function SlotPalaceIcon({ size = 20, color = "currentColor" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke={color} strokeWidth={1.6}>
+      <rect x="3" y="4" width="18" height="16" rx="3" />
+      <line x1="9" y1="4" x2="9" y2="20" />
+      <line x1="15" y1="4" x2="15" y2="20" />
+      <circle cx="6" cy="9" r="1" fill={color} stroke="none" />
+      <circle cx="12" cy="9" r="1" fill={color} stroke="none" />
+      <circle cx="18" cy="9" r="1" fill={color} stroke="none" />
+    </svg>
+  );
+}
+
+export function BetaraIcon({ size = 20, color = "currentColor" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M10 8.5v7l6-3.5-6-3.5Z" fill={color} stroke="none" />
+    </svg>
+  );
+}
+
+const BRAND_ICONS = {
+  lungfung: LungFungIcon,
+  golden: GoldenIcon,
+  slotpalace: SlotPalaceIcon,
+  betara: BetaraIcon,
+} as const;
+
 export function BrandIcon({
   brand,
   size,
   color,
 }: {
-  brand: "lungfung" | "golden";
+  brand: keyof typeof BRAND_ICONS;
   size?: number;
   color?: string;
 }) {
-  return brand === "lungfung" ? (
-    <LungFungIcon size={size} color={color} />
-  ) : (
-    <GoldenIcon size={size} color={color} />
-  );
+  const Icon = BRAND_ICONS[brand];
+  return <Icon size={size} color={color} />;
 }
 
 export function EyeIcon({ size = 16, color = "currentColor" }: IconProps) {

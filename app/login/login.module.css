@@ -25,7 +25,7 @@
 .topBar {
   height: 6px;
   width: 100%;
-  background: linear-gradient(90deg, #c9203f 0%, #d9a53a 50%, #14509c 100%);
+  background: linear-gradient(90deg, #c9203f 0%, #d9a53a 33%, #14509c 66%, #0f8f6a 100%);
 }
 
 .cardBody {
@@ -36,43 +36,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 6px;
 }
 
-.logoBoxGolden,
-.logoBoxLungFung {
-  border-radius: 12px;
-  padding: 8px 12px;
-  box-shadow: 0 2px 10px rgba(20, 15, 5, 0.06);
-}
-
-.logoBoxGolden {
-  background: #f5f8fc;
-}
-
-.logoBoxLungFung {
-  background: #fdf1f1;
-}
-
-.logoGolden {
-  height: 40px;
-  width: auto;
-  object-fit: contain;
-  display: block;
-}
-
-.logoLungFung {
-  height: 44px;
+.logoChip {
   width: 48px;
-  object-fit: contain;
-  display: block;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #faf8f3;
+  box-shadow: 0 2px 10px rgba(20, 15, 5, 0.1);
+  flex-shrink: 0;
 }
 
-.logoDivider {
-  width: 1px;
-  height: 34px;
-  background: #e4ddd0;
+.logoChip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .titleBlock {
@@ -91,7 +73,7 @@
   font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  background: linear-gradient(90deg, #c9203f, #d9a53a, #14509c);
+  background: linear-gradient(90deg, #c9203f, #d9a53a, #14509c, #0f8f6a);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

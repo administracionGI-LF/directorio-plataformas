@@ -1,4 +1,4 @@
-export type Brand = "lungfung" | "golden";
+export type Brand = "lungfung" | "golden" | "slotpalace" | "betara";
 export type Role = "admin" | "viewer";
 
 export interface Platform {

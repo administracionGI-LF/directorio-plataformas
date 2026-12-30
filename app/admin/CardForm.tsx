@@ -1,6 +1,7 @@
 import Link from "next/link";
 import styles from "./admin.module.css";
 import { createCardAction, updateCardAction } from "./actions";
+import { BRAND_META, BRAND_ORDER } from "@/lib/brands";
 import type { Platform } from "@/lib/types";
 
 export default function CardForm({ editing }: { editing: Platform | null }) {
@@ -34,8 +35,11 @@ export default function CardForm({ editing }: { editing: Platform | null }) {
               defaultValue={editing?.brand ?? "lungfung"}
               className={styles.fieldInput}
             >
-              <option value="lungfung">Chifa Lung Fung</option>
-              <option value="golden">Golden Palace</option>
+              {BRAND_ORDER.map((brand) => (
+                <option key={brand} value={brand}>
+                  {BRAND_META[brand].label}
+                </option>
+              ))}
             </select>
           </div>
         </div>
