@@ -4,14 +4,14 @@ import { BRAND_META } from "@/lib/brands";
 import styles from "./FloatingIcons.module.css";
 
 const RISING = [
-  { Icon: LungFungIcon, color: BRAND_META.lungfung.color, left: "4%", size: 36, duration: 24, delay: 0 },
-  { Icon: GoldenIcon, color: BRAND_META.golden.color, left: "20%", size: 40, duration: 29, delay: 9 },
-  { Icon: SlotPalaceIcon, color: BRAND_META.slotpalace.color, left: "37%", size: 34, duration: 26, delay: 16 },
-  { Icon: BetaraIcon, color: BRAND_META.betara.color, left: "54%", size: 32, duration: 22, delay: 4 },
-  { Icon: LungFungIcon, color: BRAND_META.lungfung.color, left: "70%", size: 30, duration: 27, delay: 12 },
-  { Icon: GoldenIcon, color: BRAND_META.golden.color, left: "84%", size: 38, duration: 25, delay: 6 },
-  { Icon: SlotPalaceIcon, color: BRAND_META.slotpalace.color, left: "94%", size: 28, duration: 23, delay: 19 },
-  { Icon: BetaraIcon, color: BRAND_META.betara.color, left: "12%", size: 30, duration: 31, delay: 21 },
+  { Icon: LungFungIcon, color: BRAND_META.lungfung.color, left: "2%", size: 54, duration: 24, delay: 0 },
+  { Icon: GoldenIcon, color: BRAND_META.golden.color, left: "18%", size: 60, duration: 29, delay: 9 },
+  { Icon: SlotPalaceIcon, color: BRAND_META.slotpalace.color, left: "34%", size: 50, duration: 26, delay: 16 },
+  { Icon: BetaraIcon, color: BRAND_META.betara.color, left: "50%", size: 48, duration: 22, delay: 4 },
+  { Icon: LungFungIcon, color: BRAND_META.lungfung.color, left: "64%", size: 46, duration: 27, delay: 12 },
+  { Icon: GoldenIcon, color: BRAND_META.golden.color, left: "78%", size: 56, duration: 25, delay: 6 },
+  { Icon: SlotPalaceIcon, color: BRAND_META.slotpalace.color, left: "90%", size: 44, duration: 23, delay: 19 },
+  { Icon: BetaraIcon, color: BRAND_META.betara.color, left: "10%", size: 46, duration: 31, delay: 21 },
 ] as const;
 
 const SPARKS = [
@@ -27,7 +27,7 @@ export default function FloatingIcons({
 }: {
   density?: "normal" | "subtle";
 }) {
-  const peak = density === "subtle" ? 0.14 : 0.2;
+  const peak = density === "subtle" ? 0.4 : 0.52;
 
   return (
     <div className={styles.field} aria-hidden="true">
@@ -45,7 +45,7 @@ export default function FloatingIcons({
             } as CSSProperties
           }
         >
-          <it.Icon size={it.size} />
+          <it.Icon size={it.size} strokeWidth={2.4} />
         </div>
       ))}
       {SPARKS.map((s, i) => (

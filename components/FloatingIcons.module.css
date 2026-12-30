@@ -8,8 +8,8 @@
 
 .rise {
   position: absolute;
-  bottom: -60px;
-  filter: blur(0.6px);
+  bottom: -80px;
+  filter: blur(0.3px);
   animation-name: dpChipRise;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
@@ -18,17 +18,14 @@
 @keyframes dpChipRise {
   0% {
     transform: translateY(0) rotate(0deg);
-    opacity: 0;
+    opacity: var(--peak, 0.4);
   }
-  10% {
-    opacity: var(--peak, 0.2);
-  }
-  90% {
-    opacity: var(--peak, 0.2);
+  50% {
+    opacity: var(--peak, 0.4);
   }
   100% {
-    transform: translateY(-640px) rotate(70deg);
-    opacity: 0;
+    transform: translateY(-760px) rotate(70deg);
+    opacity: var(--peak, 0.4);
   }
 }
 
